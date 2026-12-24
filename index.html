@@ -1555,6 +1555,218 @@
       </div>
     </section>
 
+    <!-- ================= TESTIMONIALS SECTION ================= -->
+    <section class="rc-testi-section" id="insights">
+      <!-- Subtle Top-Left Curves & Sweeping Bottom Royal-Sapphire + Gold Waves -->
+      <svg class="rc-testi-waves" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="testiWaveFillLight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0b46a8" />
+            <stop offset="100%" stop-color="#052159" />
+          </linearGradient>
+          <linearGradient id="testiWaveFillDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#113c82" />
+            <stop offset="100%" stop-color="#061736" />
+          </linearGradient>
+          <linearGradient id="testiGoldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e5a93c" stop-opacity="0.72" />
+            <stop offset="50%" stop-color="#f7da92" stop-opacity="0.98" />
+            <stop offset="100%" stop-color="#e5a93c" stop-opacity="0.76" />
+          </linearGradient>
+        </defs>
+
+        <!-- Faint top-left contour arcs -->
+        <path class="rc-testi-arch" d="M 0 130 C 125 98, 255 48, 360 0" fill="none" stroke-width="1.2" />
+        <path class="rc-testi-arch" d="M 0 190 C 155 150, 315 80, 445 0" fill="none" stroke-width="1" />
+
+        <!-- Bottom soft translucent sapphire mist wave -->
+        <path class="rc-testi-mist" d="M 0 625 C 290 640, 520 692, 760 692 C 1020 692, 1245 636, 1440 590 L 1440 720 L 0 720 Z" />
+
+        <!-- Bottom-left sweeping shallow S-wave & gold crest -->
+        <path class="rc-testi-wave-fill" d="M 0 638 C 265 656, 485 702, 760 720 L 0 720 Z" />
+        <path class="rc-testi-gold-stroke" d="M 0 638 C 265 656, 485 702, 760 720" fill="none" stroke-width="4" />
+
+        <!-- Bottom-right sweeping shallow S-wave & gold crest -->
+        <path class="rc-testi-wave-fill" d="M 685 720 C 975 704, 1225 652, 1440 612 L 1440 720 Z" />
+        <path class="rc-testi-gold-stroke" d="M 685 720 C 975 704, 1225 652, 1440 612" fill="none" stroke-width="4" />
+      </svg>
+
+      <!-- Top-Right Subtle Dotted World Map -->
+      <div class="rc-testi-map-wrap" aria-hidden="true">
+        <canvas class="rc-testi-map" id="testiMapCanvas"></canvas>
+      </div>
+
+      <div class="rc-testi-inner">
+        <header class="rc-testi-head">
+          <div class="rc-testi-eyebrow">
+            <span class="rc-testi-eyebrow-line" aria-hidden="true"></span>
+            <span class="rc-testi-eyebrow-text">TESTIMONIALS</span>
+            <span class="rc-testi-eyebrow-line" aria-hidden="true"></span>
+          </div>
+
+          <h2 class="rc-testi-title">
+            What Our <span class="rc-testi-accent">Partners</span> Say
+          </h2>
+
+          <p class="rc-testi-lead">
+            Trusted by businesses across industries and global markets<br />
+            for our reliability, quality and long-term partnerships.
+          </p>
+        </header>
+
+        <div class="rc-testi-stage">
+          <button type="button" class="rc-testi-arrow" id="testiPrevBtn" aria-label="Previous testimonial">
+            <svg viewBox="0 0 18 18" fill="none" width="16" height="16" aria-hidden="true">
+              <path d="M11 4L6 9L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="rc-testi-grid" id="testiGrid">
+            <!-- Testimonial 0: Anita Mehra -->
+            <article class="rc-testi-card" data-testi-index="0" tabindex="0">
+              <span class="rc-testi-quote-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 24" fill="currentColor" width="28" height="22">
+                  <path d="M12.5 2C6.8 3.8 2.5 8.6 2.5 15.2C2.5 19.8 5.6 22.5 9.2 22.5C12.3 22.5 14.5 20.3 14.5 17.5C14.5 14.8 12.5 12.8 9.8 12.8C9.2 12.8 8.5 12.9 8 13.1C8.5 9.5 10.6 6.8 13.8 5.2L12.5 2ZM28.5 2C22.8 3.8 18.5 8.6 18.5 15.2C18.5 19.8 21.6 22.5 25.2 22.5C28.3 22.5 30.5 20.3 30.5 17.5C30.5 14.8 28.5 12.8 25.8 12.8C25.2 12.8 24.5 12.9 24 13.1C24.5 9.5 26.6 6.8 29.8 5.2L28.5 2Z" />
+                </svg>
+              </span>
+
+              <p class="rc-testi-text">
+                RaVenCore has been a reliable sourcing partner for our
+                manufacturing requirements. The team is professional,
+                responsive and quality-focused.
+              </p>
+
+              <div class="rc-testi-foot">
+                <div class="rc-testi-author">
+                  <span class="rc-testi-avatar rc-avatar-portrait-svg" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none" width="48" height="48">
+                      <defs>
+                        <linearGradient id="avatarBgAnita" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#e8eef5" />
+                          <stop offset="100%" stop-color="#cfd9e6" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="48" height="48" fill="url(#avatarBgAnita)" />
+                      <path d="M16 21C16 14 20 10.5 24 10.5C28 10.5 32 14 32 21V28H16V21Z" fill="#1e293b" />
+                      <circle cx="24" cy="20" r="6.2" fill="#d9a684" />
+                      <path d="M18.5 18C20 14.5 23.5 13 28 14.2C29.5 14.6 30.2 16 30.2 17.5C28 16.5 24 15.8 18.5 18Z" fill="#1e293b" />
+                      <path d="M10 48C10.5 37.5 16 32.5 24 32.5C32 32.5 37.5 37.5 38 48H10Z" fill="#142d59" />
+                      <path d="M20.5 32.6L24 41L27.5 32.6H20.5Z" fill="#f8fafc" />
+                    </svg>
+                  </span>
+                  <div class="rc-testi-author-copy">
+                    <strong>Anita Mehra</strong>
+                    <span>Procurement Head</span>
+                    <small>Global Components Ltd.</small>
+                  </div>
+                </div>
+                <div class="rc-testi-stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                </div>
+              </div>
+            </article>
+
+            <!-- Testimonial 1: David Miller (Featured Center Active) -->
+            <article class="rc-testi-card is-active" data-testi-index="1" tabindex="0">
+              <span class="rc-testi-quote-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 24" fill="currentColor" width="28" height="22">
+                  <path d="M12.5 2C6.8 3.8 2.5 8.6 2.5 15.2C2.5 19.8 5.6 22.5 9.2 22.5C12.3 22.5 14.5 20.3 14.5 17.5C14.5 14.8 12.5 12.8 9.8 12.8C9.2 12.8 8.5 12.9 8 13.1C8.5 9.5 10.6 6.8 13.8 5.2L12.5 2ZM28.5 2C22.8 3.8 18.5 8.6 18.5 15.2C18.5 19.8 21.6 22.5 25.2 22.5C28.3 22.5 30.5 20.3 30.5 17.5C30.5 14.8 28.5 12.8 25.8 12.8C25.2 12.8 24.5 12.9 24 13.1C24.5 9.5 26.6 6.8 29.8 5.2L28.5 2Z" />
+                </svg>
+              </span>
+
+              <p class="rc-testi-text">
+                Their deep industry knowledge and global network helped us
+                expand our supply chain efficiently. A truly strategic partner.
+              </p>
+
+              <div class="rc-testi-foot">
+                <div class="rc-testi-author">
+                  <img src="images/avatar-david.jpg" alt="David Miller portrait" class="rc-testi-avatar-img" />
+                  <div class="rc-testi-author-copy">
+                    <strong>David Miller</strong>
+                    <span>VP &ndash; Global Sourcing</span>
+                    <small>EuroTrade Solutions</small>
+                  </div>
+                </div>
+                <div class="rc-testi-stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                </div>
+              </div>
+            </article>
+
+            <!-- Testimonial 2: Rohit Sharma -->
+            <article class="rc-testi-card" data-testi-index="2" tabindex="0">
+              <span class="rc-testi-quote-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 24" fill="currentColor" width="28" height="22">
+                  <path d="M12.5 2C6.8 3.8 2.5 8.6 2.5 15.2C2.5 19.8 5.6 22.5 9.2 22.5C12.3 22.5 14.5 20.3 14.5 17.5C14.5 14.8 12.5 12.8 9.8 12.8C9.2 12.8 8.5 12.9 8 13.1C8.5 9.5 10.6 6.8 13.8 5.2L12.5 2ZM28.5 2C22.8 3.8 18.5 8.6 18.5 15.2C18.5 19.8 21.6 22.5 25.2 22.5C28.3 22.5 30.5 20.3 30.5 17.5C30.5 14.8 28.5 12.8 25.8 12.8C25.2 12.8 24.5 12.9 24 13.1C24.5 9.5 26.6 6.8 29.8 5.2L28.5 2Z" />
+                </svg>
+              </span>
+
+              <p class="rc-testi-text">
+                We value RaVenCore&rsquo;s commitment to quality, timely
+                delivery and transparent business practices. It&rsquo;s a
+                relationship built on trust and performance.
+              </p>
+
+              <div class="rc-testi-foot">
+                <div class="rc-testi-author">
+                  <span class="rc-testi-avatar rc-avatar-portrait-svg" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none" width="48" height="48">
+                      <defs>
+                        <linearGradient id="avatarBgRohit" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#e8eef5" />
+                          <stop offset="100%" stop-color="#cfd9e6" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="48" height="48" fill="url(#avatarBgRohit)" />
+                      <circle cx="24" cy="19.5" r="6.4" fill="#d19a75" />
+                      <path d="M17.8 18.2C18 13.5 21 11.2 24.4 11.2C27.8 11.2 30.2 13.6 30.2 17.8C28.2 15.6 25.5 14.8 22.5 15.2C20.2 15.5 18.8 16.8 17.8 18.2Z" fill="#1e293b" />
+                      <path d="M10 48C10.5 37.5 16 32.5 24 32.5C32 32.5 37.5 37.5 38 48H10Z" fill="#142d59" />
+                      <path d="M20.5 32.6L24 41.5L27.5 32.6H20.5Z" fill="#dbeafe" />
+                    </svg>
+                  </span>
+                  <div class="rc-testi-author-copy">
+                    <strong>Rohit Sharma</strong>
+                    <span>Operations Director</span>
+                    <small>AgriGlobal Foods</small>
+                  </div>
+                </div>
+                <div class="rc-testi-stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                  <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 1.5L12.5 6.8L18.3 7.5L14 11.5L15.1 17.3L10 14.4L4.9 17.3L6 11.5L1.7 7.5L7.5 6.8L10 1.5Z"/></svg>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button type="button" class="rc-testi-arrow" id="testiNextBtn" aria-label="Next testimonial">
+            <svg viewBox="0 0 18 18" fill="none" width="16" height="16" aria-hidden="true">
+              <path d="M7 4L12 9L7 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="rc-testi-dots" role="tablist" aria-label="Testimonials pagination">
+          <button type="button" class="rc-testi-dot" data-testi-dot="0" aria-label="Show Anita Mehra testimonial" aria-selected="false"></button>
+          <button type="button" class="rc-testi-dot is-active" data-testi-dot="1" aria-label="Show David Miller testimonial" aria-selected="true"></button>
+          <button type="button" class="rc-testi-dot" data-testi-dot="2" aria-label="Show Rohit Sharma testimonial" aria-selected="false"></button>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= PARTNER WITH US HORIZONTAL CTA BANNER ================= -->
     <section class="rc-cta-banner" id="partner-cta">
       <!-- Sweeping Sapphire Wave & Gold Corner Rim -->

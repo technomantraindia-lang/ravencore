@@ -3840,6 +3840,483 @@ button {
   }
 }
 
+/* ================= TESTIMONIALS SECTION ================= */
+.rc-testi-section {
+  position: relative;
+  width: 100%;
+  max-width: 1840px;
+  margin: 18px auto 0;
+  border-radius: 30px;
+  overflow: hidden;
+  background: radial-gradient(
+      ellipse 46% 52% at 14% 20%,
+      rgba(37, 99, 235, 0.22) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 42% 48% at 86% 24%,
+      rgba(236, 192, 98, 0.12) 0%,
+      transparent 68%
+    ),
+    linear-gradient(160deg, #05132c 0%, #092044 54%, #041024 100%);
+  border: 1px solid rgba(229, 182, 87, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  transition: background 0.4s ease, border-color 0.35s ease;
+}
+
+[data-theme="light"] .rc-testi-section {
+  background: radial-gradient(
+      ellipse 46% 52% at 16% 18%,
+      rgba(20, 100, 216, 0.08) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 42% 48% at 84% 22%,
+      rgba(59, 130, 246, 0.09) 0%,
+      transparent 68%
+    ),
+    linear-gradient(158deg, #f3f8ff 0%, #ffffff 48%, #ebf3fe 100%);
+  border: 1.5px solid rgba(20, 100, 216, 0.16);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+.rc-testi-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rc-testi-arch {
+  stroke: rgba(236, 192, 98, 0.14);
+}
+
+[data-theme="light"] .rc-testi-arch {
+  stroke: rgba(20, 100, 216, 0.1);
+}
+
+.rc-testi-mist {
+  fill: rgba(37, 99, 235, 0.14);
+}
+
+[data-theme="light"] .rc-testi-mist {
+  fill: rgba(219, 234, 254, 0.65);
+}
+
+.rc-testi-wave-fill {
+  fill: url(#testiWaveFillDark);
+}
+
+[data-theme="light"] .rc-testi-wave-fill {
+  fill: url(#testiWaveFillLight);
+}
+
+.rc-testi-gold-stroke {
+  stroke: url(#testiGoldRibbon);
+}
+
+.rc-testi-map-wrap {
+  position: absolute;
+  top: 10px;
+  right: 2%;
+  width: min(36%, 480px);
+  height: 36%;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: radial-gradient(
+    ellipse 88% 88% at 54% 48%,
+    #000000 48%,
+    rgba(0, 0, 0, 0.38) 76%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 88% 88% at 54% 48%,
+    #000000 48%,
+    rgba(0, 0, 0, 0.38) 76%,
+    transparent 98%
+  );
+}
+
+.rc-testi-map {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rc-testi-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: clamp(38px, 3.8vw, 56px) clamp(20px, 3.4vw, 52px)
+    clamp(54px, 4.8vw, 74px);
+}
+
+.rc-testi-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.rc-testi-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rc-testi-eyebrow-line {
+  width: 46px;
+  height: 1.5px;
+  background: var(--heading-accent);
+  opacity: 0.8;
+}
+
+.rc-testi-eyebrow-text {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--heading-primary);
+}
+
+.rc-testi-title {
+  margin: 12px 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(34px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--heading-primary);
+}
+
+.rc-testi-accent {
+  color: var(--heading-accent);
+}
+
+.rc-testi-lead {
+  margin: 12px auto 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Carousel Stage + Wide Sleek 3 Cards */
+.rc-testi-stage {
+  margin: clamp(30px, 3vw, 44px) auto 0;
+  max-width: 1520px;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+
+.rc-testi-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1px solid rgba(229, 182, 87, 0.36);
+  background: rgba(8, 24, 54, 0.82);
+  color: #ecc062;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+[data-theme="light"] .rc-testi-arrow {
+  border: 1px solid rgba(20, 100, 216, 0.16);
+  background: rgba(255, 255, 255, 0.96);
+  color: #0e4ec4;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.rc-testi-arrow:hover {
+  transform: scale(1.06);
+  border-color: var(--heading-accent);
+}
+
+.rc-testi-grid {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 288px;
+}
+
+.rc-testi-card {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc((100% - 44px) / 3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 224px;
+  padding: 24px 26px 22px;
+  border-radius: 20px;
+  cursor: pointer;
+  outline: none;
+  background: rgba(8, 24, 54, 0.72);
+  border: 1px solid rgba(229, 182, 87, 0.24);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease,
+    opacity 0.45s ease;
+}
+
+.rc-testi-card[data-slot="left"] {
+  transform: translate3d(0, -50%, 0) scale(0.96);
+  z-index: 2;
+  opacity: 0.92;
+}
+
+.rc-testi-card[data-slot="center"] {
+  transform: translate3d(calc(100% + 22px), -50%, 0) scale(1.04);
+  z-index: 4;
+  opacity: 1;
+}
+
+.rc-testi-card[data-slot="right"] {
+  transform: translate3d(calc(200% + 44px), -50%, 0) scale(0.96);
+  z-index: 2;
+  opacity: 0.92;
+}
+
+.rc-testi-card.is-back-swap {
+  z-index: 0 !important;
+  opacity: 0.55 !important;
+}
+
+[data-theme="light"] .rc-testi-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(20, 100, 216, 0.14);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+}
+
+.rc-testi-card[data-slot="left"]:hover {
+  transform: translate3d(0, calc(-50% - 4px), 0) scale(0.97);
+  border-color: var(--heading-accent);
+  opacity: 1;
+}
+
+.rc-testi-card[data-slot="right"]:hover {
+  transform: translate3d(calc(200% + 44px), calc(-50% - 4px), 0) scale(0.97);
+  border-color: var(--heading-accent);
+  opacity: 1;
+}
+
+/* Featured Center Active Dark Sapphire Card with Curved Gold Rim */
+.rc-testi-card.is-active {
+  min-height: 254px;
+  padding: 28px 30px 26px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, #0b3a84 0%, #052052 100%);
+  border: 1.5px solid rgba(229, 182, 87, 0.65);
+  border-bottom: 4px solid #e5ae40;
+  box-shadow: 0 26px 56px rgba(4, 18, 48, 0.5),
+    0 8px 24px rgba(236, 192, 98, 0.16),
+    inset 0 1px 0 rgba(255, 232, 168, 0.22);
+}
+
+[data-theme="light"] .rc-testi-card.is-active {
+  background: linear-gradient(155deg, #0b3b88 0%, #052054 100%);
+  border: 1.5px solid rgba(229, 182, 87, 0.72);
+  border-bottom: 4px solid #e5ae40;
+  box-shadow: 0 24px 52px rgba(7, 32, 82, 0.3),
+    0 8px 22px rgba(229, 174, 64, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.rc-testi-quote-icon {
+  display: inline-flex;
+  color: rgba(236, 192, 98, 0.55);
+  margin-bottom: 10px;
+}
+
+[data-theme="light"] .rc-testi-quote-icon {
+  color: #b4cbe8;
+}
+
+.rc-testi-card.is-active .rc-testi-quote-icon {
+  color: #eab857;
+}
+
+.rc-testi-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: rgba(226, 232, 240, 0.92);
+}
+
+[data-theme="light"] .rc-testi-text {
+  color: #1e293b;
+}
+
+.rc-testi-card.is-active .rc-testi-text {
+  font-size: 15.5px;
+  color: rgba(248, 250, 252, 0.96);
+}
+
+.rc-testi-foot {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-theme="light"] .rc-testi-card:not(.is-active) .rc-testi-foot {
+  border-top-color: rgba(15, 23, 42, 0.1);
+}
+
+.rc-testi-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rc-testi-avatar,
+.rc-testi-avatar-img {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+}
+
+.rc-testi-avatar-img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.rc-testi-card.is-active .rc-testi-avatar-img,
+.rc-testi-card.is-active .rc-testi-avatar {
+  border-color: rgba(236, 192, 98, 0.78);
+}
+
+.rc-testi-author-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.32;
+}
+
+.rc-testi-author-copy strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+[data-theme="light"] .rc-testi-card:not(.is-active) .rc-testi-author-copy strong {
+  color: #091324;
+}
+
+.rc-testi-author-copy span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+[data-theme="light"] .rc-testi-card:not(.is-active) .rc-testi-author-copy span {
+  color: #475569;
+}
+
+.rc-testi-author-copy small {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+[data-theme="light"] .rc-testi-card:not(.is-active) .rc-testi-author-copy small {
+  color: #64748b;
+}
+
+.rc-testi-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  font-size: 14px;
+  color: #f5b82e;
+}
+
+.rc-testi-dots {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rc-testi-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1.5px solid rgba(236, 192, 98, 0.55);
+  background: transparent;
+  transition: width 0.25s ease, background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+[data-theme="light"] .rc-testi-dot {
+  border-color: rgba(20, 100, 216, 0.45);
+}
+
+.rc-testi-dot.is-active {
+  width: 11px;
+  height: 11px;
+  background: #ecc062;
+  border-color: #ecc062;
+}
+
+[data-theme="light"] .rc-testi-dot.is-active {
+  background: #0e4ec4;
+  border-color: #0e4ec4;
+}
+
+@media (max-width: 1120px) {
+  .rc-testi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    height: auto;
+  }
+
+  .rc-testi-card {
+    position: static;
+    width: 100%;
+    min-height: 0;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .rc-testi-card.is-active {
+    min-height: 0;
+  }
+
+  .rc-testi-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .rc-testi-section {
+    border-radius: 22px;
+    margin-top: 12px;
+  }
+}
+
 /* ================= PARTNER WITH US HORIZONTAL CTA BANNER ================= */
 .rc-cta-banner {
   position: relative;

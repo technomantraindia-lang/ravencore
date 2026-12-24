@@ -454,9 +454,48 @@ document.addEventListener("DOMContentLoaded", function () {
     aboutMapCtx.restore();
   }
 
+  /* 5A-3. Subtle Top-Right Dotted Map in Testimonials Section */
+  var testiMapCanvas = document.getElementById("testiMapCanvas");
+  var testiMapCtx = testiMapCanvas ? testiMapCanvas.getContext("2d") : null;
+
+  function renderTestiDottedMap() {
+    if (!testiMapCanvas || !testiMapCtx || !worldPolys.length) return;
+    var rect = testiMapCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    testiMapCanvas.width = Math.round(rect.width * dpr);
+    testiMapCanvas.height = Math.round(rect.height * dpr);
+
+    var scaleX = testiMapCanvas.width / 1000;
+    var scaleY = testiMapCanvas.height / 500;
+    var isDark = root.getAttribute("data-theme") !== "light";
+
+    testiMapCtx.clearRect(0, 0, testiMapCanvas.width, testiMapCanvas.height);
+
+    for (var i = 0; i < landDots.length; i++) {
+      var d = landDots[i];
+      var dp = projectMap(d.lon, d.lat);
+      var cx = dp[0] * scaleX;
+      var cy = dp[1] * scaleY;
+
+      testiMapCtx.beginPath();
+      testiMapCtx.arc(cx, cy, d.size * dpr * 0.68, 0, Math.PI * 2);
+      testiMapCtx.fillStyle = isDark
+        ? d.glow
+          ? "rgba(236, 192, 98, 0.52)"
+          : "rgba(96, 165, 250, 0.24)"
+        : d.glow
+        ? "rgba(20, 100, 216, 0.34)"
+        : "rgba(59, 130, 246, 0.22)";
+      testiMapCtx.fill();
+    }
+  }
+
   renderWorldMapFn = function () {
     renderWorldMap();
     renderAboutDottedMap();
+    renderTestiDottedMap();
   };
   renderWorldMapFn();
   window.addEventListener("resize", renderWorldMapFn);
@@ -1486,6 +1525,120 @@ document.addEventListener("DOMContentLoaded", function () {
       activateEntPanel(panel);
     });
   });
+
+  /* 7B. Testimonials Carousel Controls + Smooth Auto-Slide */
+  var testiSection = document.getElementById("insights");
+  var testiCards = document.querySelectorAll(".rc-testi-card[data-testi-index]");
+  var testiDots = document.querySelectorAll(".rc-testi-dot[data-testi-dot]");
+  var testiPrevBtn = document.getElementById("testiPrevBtn");
+  var testiNextBtn = document.getElementById("testiNextBtn");
+  var activeTestiIdx = 1;
+  var testiAutoTimer = null;
+  var testiSwapTimeout = null;
+
+  function setActiveTestimonial(nextIdx) {
+    if (!testiCards.length) return;
+    var count = testiCards.length;
+    var targetIdx = ((nextIdx % count) + count) % count;
+
+    var leftIdx = (targetIdx + count - 1) % count;
+    var rightIdx = (targetIdx + 1) % count;
+
+    if (testiSwapTimeout) {
+      clearTimeout(testiSwapTimeout);
+    }
+
+    testiCards.forEach(function (card) {
+      var idx = parseInt(card.getAttribute("data-testi-index"), 10);
+      var prevSlot = card.getAttribute("data-slot");
+      var nextSlot =
+        idx === leftIdx ? "left" : idx === targetIdx ? "center" : "right";
+
+      var isBackSwap =
+        (prevSlot === "left" && nextSlot === "right") ||
+        (prevSlot === "right" && nextSlot === "left");
+
+      card.classList.toggle("is-back-swap", Boolean(isBackSwap));
+      card.setAttribute("data-slot", nextSlot);
+      card.classList.toggle("is-active", idx === targetIdx);
+    });
+
+    activeTestiIdx = targetIdx;
+
+    testiSwapTimeout = setTimeout(function () {
+      testiCards.forEach(function (card) {
+        card.classList.remove("is-back-swap");
+      });
+    }, 760);
+
+    testiDots.forEach(function (dot) {
+      var idx = parseInt(dot.getAttribute("data-testi-dot"), 10);
+      var isCur = idx === targetIdx;
+      dot.classList.toggle("is-active", isCur);
+      dot.setAttribute("aria-selected", String(isCur));
+    });
+  }
+
+  function startTestiAuto() {
+    if (testiAutoTimer) clearInterval(testiAutoTimer);
+    testiAutoTimer = setInterval(function () {
+      setActiveTestimonial(activeTestiIdx + 1);
+    }, 4200);
+  }
+
+  function stopTestiAuto() {
+    if (testiAutoTimer) {
+      clearInterval(testiAutoTimer);
+      testiAutoTimer = null;
+    }
+  }
+
+  function restartTestiAuto() {
+    stopTestiAuto();
+    startTestiAuto();
+  }
+
+  if (testiCards.length) {
+    setActiveTestimonial(1);
+    startTestiAuto();
+
+    testiCards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        var idx = parseInt(card.getAttribute("data-testi-index"), 10);
+        setActiveTestimonial(idx);
+        restartTestiAuto();
+      });
+    });
+
+    testiDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var idx = parseInt(dot.getAttribute("data-testi-dot"), 10);
+        setActiveTestimonial(idx);
+        restartTestiAuto();
+      });
+    });
+
+    if (testiPrevBtn) {
+      testiPrevBtn.addEventListener("click", function () {
+        setActiveTestimonial(activeTestiIdx - 1);
+        restartTestiAuto();
+      });
+    }
+
+    if (testiNextBtn) {
+      testiNextBtn.addEventListener("click", function () {
+        setActiveTestimonial(activeTestiIdx + 1);
+        restartTestiAuto();
+      });
+    }
+
+    if (testiSection) {
+      testiSection.addEventListener("mouseenter", stopTestiAuto);
+      testiSection.addEventListener("mouseleave", startTestiAuto);
+      testiSection.addEventListener("focusin", stopTestiAuto);
+      testiSection.addEventListener("focusout", startTestiAuto);
+    }
+  }
 
   /* 8. Partner CTA Banner Rotating 3D Globe on Far Right */
   var ctaGlobeCanvas = document.getElementById("ctaGlobeCanvas");
